@@ -5,6 +5,7 @@ Battleship: Fleet Command is a dependency-free browser game built with HTML, CSS
 - **Production:** [battleship2-xne9.vercel.app](https://battleship2-xne9.vercel.app)
 - **Source:** [github.com/aackad21/battleship2](https://github.com/aackad21/battleship2)
 - **Fleet Command merge:** [`99ca797`](https://github.com/aackad21/battleship2/commit/99ca797945227dd5ff86dbc37d127e68610b0fe1)
+- **Latest release commit:** [`3aa72b5`](https://github.com/aackad21/battleship2/commit/3aa72b56874b1a8fd6341d66c71a43e70c8b603c) (drag-and-drop deployment)
 
 ## Run locally
 
@@ -41,9 +42,9 @@ tools/generate_ships.py       ship SVG generator
 
 Release documentation:
 
-- [README](https://github.com/aackad21/battleship2/blob/99ca797945227dd5ff86dbc37d127e68610b0fe1/README.md)
-- [Testing guide](https://github.com/aackad21/battleship2/blob/99ca797945227dd5ff86dbc37d127e68610b0fe1/TESTING.md)
-- [Black-box acceptance plan](https://github.com/aackad21/battleship2/blob/99ca797945227dd5ff86dbc37d127e68610b0fe1/docs/acceptance-test-plan.md)
+- [README](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/README.md)
+- [Testing guide](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/TESTING.md)
+- [Black-box acceptance plan](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/docs/acceptance-test-plan.md)
 
 ## Automated checks
 
@@ -62,6 +63,8 @@ git diff --check
 | `tests/powers.mjs` | Abilities, rewards, scans, Repair, Airstrike chronology, Decoy, Stealth, and variant/ammunition interactions |
 | `tests/profile.mjs` | Persistence, career totals, six achievements, 20-match history, Daily bests, deterministic PRNG, and replay frames |
 
+The rendering group in `tests/simulate.mjs` asserts source and stylesheet invariants — pointer-event wiring, the carried hull's `position: fixed` / `pointer-events: none`, the `touch-action` opt-outs, and the one-shot post-drop click guard. These are static greps, so a passing suite is not evidence that a drag behaves correctly in a browser; deployment still needs the drag items in the acceptance gate below.
+
 ## Browser acceptance gate
 
 At minimum, test:
@@ -70,6 +73,7 @@ At minimum, test:
 - all seven variants and five commanders;
 - fleet victory, fleet defeat, and ammunition defeat;
 - placement edges, overlap, overflow, corners, and repeated targets;
+- drag deployment: the carried hull tracks the pointer, tints red over an illegal drop, keeps the grabbed section under the pointer when repositioning, rotates mid-drag, cancels on `Escape` or an off-board release, places exactly one ship per drop, and leaves click-to-place working on the very next click;
 - rapid input and action double-activation;
 - Restart during AI and result delays;
 - repeated play and reload boundaries;
@@ -115,6 +119,12 @@ After a fix, rerun the smallest reproduction, new regression, related suite, Cla
 - Restart clears timers and Power state but retains the profile.
 - Records remain browser-local.
 - Ranked, private, and social systems remain out of scope.
+
+## Testing deployment drag
+
+Deployment drag is pointer-driven (`pointerdown`/`pointermove`/`pointerup`), not mouse-driven, so a browser test must genuinely hold the button across several moves; a synthesized click never exercises it. Assert on `.drag-ghost` (plus `.vertical` / `.invalid`), `body.dragging-ship`, `.ship-sprite.lifted`, and `.preview-valid` / `.preview-invalid` counts. Never infer that a drag worked from the final ship position alone: the previous hover-preview build also placed ships correctly.
+
+A drop leaves a short one-shot guard on the cell it landed on so the compatibility `click` that may follow `pointerup` cannot place a second ship. The guard is scoped to that cell and consumed on first use, so it can never swallow a genuine click elsewhere.
 
 ## QA console surface
 

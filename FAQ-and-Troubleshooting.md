@@ -61,6 +61,12 @@ The complete fleet must be legally deployed:
 
 Ships may touch, but cannot overlap or extend beyond the board. Select **Randomize** for an immediate legal deployment.
 
+## Why won’t my ship drop where I want it?
+
+A carried hull is placed only where the whole ship fits legally. While dragging, the hull tints red and the destination coordinates highlight as invalid whenever the ship would overlap another ship or run off the board — releasing there leaves the fleet unchanged, as does releasing away from the board or pressing `Escape`.
+
+When repositioning a placed ship, the section you grabbed stays under the pointer, so the hull may extend further back than expected: grab the Carrier by its third section, release on C2, and it occupies A2 to E2. Rotate first with `R` if the ship needs the other orientation; rotation works mid-drag.
+
 ## Why can’t I fire?
 
 Enemy cells are unavailable during setup, the computer’s turn, action resolution, and after the match ends. A normal shot also cannot target an already-resolved cell. Rapid clicks are guarded so they cannot create duplicate shots or bypass the turn quota.
@@ -101,6 +107,10 @@ location.reload();
 ```
 
 **Restart** and **Play again** do not erase career data.
+
+## Dragging scrolls the page on my phone instead of moving the ship
+
+Deployment uses pointer events, so touch dragging is supported and the ship tray and your board suppress touch scrolling during setup. If a drag still scrolls, the page is likely running an older cached build — reload, and confirm you are on the current production deployment rather than `battleship2-gray.vercel.app`.
 
 ## The layout looks wrong on my phone
 

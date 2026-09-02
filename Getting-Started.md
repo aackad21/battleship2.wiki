@@ -33,9 +33,10 @@ Ships may be horizontal or vertical. They may touch, but cannot overlap or leave
 You can deploy ships in several ways:
 
 - Select a ship in the tray, then select its starting coordinate.
-- Drag a ship onto the board.
-- Drag an already placed ship to reposition it.
-- Use **Rotate**, press `R`, or right-click to change orientation.
+- Drag a ship from the tray onto the board. The hull follows your pointer or finger, the destination coordinates highlight, and the hull tints red where the ship will not fit.
+- Drag an already placed ship to reposition it. Whichever section you grab stays under the pointer, so grabbing the Carrier's third section and releasing on C2 lays it across A2 to E2.
+- Release over an illegal coordinate, release away from the board, or press `Escape` mid-drag to abandon the drag and leave the fleet untouched.
+- Use **Rotate**, press `R`, or right-click to change orientation. This also turns a ship you are currently dragging.
 - Choose **Randomize** to place the complete fleet automatically.
 - Choose **Clear** to remove every ship.
 
@@ -92,8 +93,8 @@ Restarting does not erase career records, achievements, Daily results, sound pre
 
 - Use `Tab` and `Shift` + `Tab` to move through controls.
 - Use `Enter` or `Space` to activate buttons and board coordinates.
-- Press `R` during setup to rotate the selected ship.
-- Press `Escape` to cancel a targeted Power action or close a replay.
+- Press `R` during setup to rotate the selected ship, including one held mid-drag.
+- Press `Escape` to abandon a drag, cancel a targeted Power action, or close a replay.
 
 ## If a tactical control is disabled
 

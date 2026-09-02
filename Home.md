@@ -29,8 +29,11 @@ Command a five-ship fleet in a polished single-player Battleship game with **Cla
 
 Deploy ships horizontally or vertically. Ships may touch, but they cannot overlap or leave the board. Sink every enemy ship before the AI sinks yours.
 
+Deployment supports pointer, touch, and keyboard: drag a hull from the tray or reposition one already on the board, or select a ship and choose a coordinate.
+
 ## Highlights
 
+- **Drag-and-drop deployment** carries the hull under your pointer or finger and tints it red over an illegal drop.
 - **Classic mode** preserves pure Battleship rules.
 - **Power mode** adds one-use ship abilities and earned tactical power-ups.
 - Rule variants range from Compact 8 × 8 to Rapid Fire and Limited Ammo.
