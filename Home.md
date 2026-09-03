@@ -4,6 +4,8 @@ Command a five-ship fleet in a polished single-player Battleship game with **Cla
 
 [▶ Play the current production build](https://battleship2-xne9.vercel.app)
 
+Current version **1.0.0**, released under the [MIT License](https://github.com/aackad21/battleship2/blob/master/LICENSE). Sound effects are CC0 and credited in [CREDITS.md](https://github.com/aackad21/battleship2/blob/master/CREDITS.md).
+
 > Fleet Command is single-player against local AI. Ranked play, private games, accounts, chat, and other social systems are intentionally out of scope.
 
 ## Start here

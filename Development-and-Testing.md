@@ -5,7 +5,9 @@ Battleship: Fleet Command is a dependency-free browser game built with HTML, CSS
 - **Production:** [battleship2-xne9.vercel.app](https://battleship2-xne9.vercel.app)
 - **Source:** [github.com/aackad21/battleship2](https://github.com/aackad21/battleship2)
 - **Fleet Command merge:** [`99ca797`](https://github.com/aackad21/battleship2/commit/99ca797945227dd5ff86dbc37d127e68610b0fe1)
-- **Latest release commit:** [`46f7d8d`](https://github.com/aackad21/battleship2/commit/46f7d8d) (transparent heads-up cards for abilities and power-ups)
+- **Latest release commit:** [`f932d8b`](https://github.com/aackad21/battleship2/commit/f932d8b) (v1.0.0 groundwork: GitHub Actions CI, MIT license, changelog, rewritten README, settings documentation)
+- **Version:** `1.0.0`, tracked in [`CHANGELOG.md`](https://github.com/aackad21/battleship2/blob/master/CHANGELOG.md)
+- **CI:** the `CI` workflow (`.github/workflows/ci.yml`, job `test`) runs `npm test`, a `node --check` pass over every module, and `git diff --check` on every push and pull request
 - **Debug report:** [`TESTING.md`](https://github.com/aackad21/battleship2/blob/master/TESTING.md) holds the defect register, the standard entry format, and the validation state of every fix.
 
 ## Run locally
@@ -75,6 +77,8 @@ npm run test:profile
 node --check js/main.js
 git diff --check
 ```
+
+The same commands run in GitHub Actions on every push and pull request; see the [CI workflow runs](https://github.com/aackad21/battleship2/actions/workflows/ci.yml).
 
 | Suite | Main coverage |
 |---|---|

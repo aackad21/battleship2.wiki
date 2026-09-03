@@ -2,7 +2,7 @@
 
 Play the current release at **[battleship2-xne9.vercel.app](https://battleship2-xne9.vercel.app)**.
 
-> If you are using `battleship2-gray.vercel.app`, you are on the older deployment that does not include Power mode.
+> Two Vercel projects deploy this repository, so `battleship2-gray.vercel.app` currently serves the same build. `battleship2-xne9.vercel.app` is the canonical address used across the repository and this wiki; the duplicate is being retired.
 
 ## Why can’t I select Power mode?
 
@@ -114,7 +114,7 @@ location.reload();
 
 ## Dragging scrolls the page on my phone instead of moving the ship
 
-Deployment uses pointer events, so touch dragging is supported and the ship tray and your board suppress touch scrolling during setup. If a drag still scrolls, the page is likely running an older cached build — reload, and confirm you are on the current production deployment rather than `battleship2-gray.vercel.app`.
+Deployment uses pointer events, so touch dragging is supported and the ship tray and your board suppress touch scrolling during setup. If a drag still scrolls, the page is likely running an older cached build — reload with the cache bypassed.
 
 ## The layout looks wrong on my phone
 
