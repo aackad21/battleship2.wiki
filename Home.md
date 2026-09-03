@@ -35,7 +35,7 @@ Deployment supports pointer, touch, and keyboard: drag a hull from the tray or r
 
 - **Drag-and-drop deployment** carries the hull under your pointer or finger and tints it red over an illegal drop.
 - **Classic mode** preserves pure Battleship rules.
-- **Power mode** adds one-use ship abilities and earned tactical power-ups.
+- **Power mode** adds one-use ship abilities and earned tactical power-ups, each reporting on a translucent heads-up card over the board as well as in the Combat Log.
 - Rule variants range from Compact 8 × 8 to Rapid Fire and Limited Ammo.
 - AI commanders range from Random · Easy to Probability, Aggressive, and Deceptive · Hard.
 - The browser stores career statistics, up to 20 match histories, replays, achievements, daily records, and cosmetics locally.

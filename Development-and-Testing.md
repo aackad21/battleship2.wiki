@@ -5,7 +5,8 @@ Battleship: Fleet Command is a dependency-free browser game built with HTML, CSS
 - **Production:** [battleship2-xne9.vercel.app](https://battleship2-xne9.vercel.app)
 - **Source:** [github.com/aackad21/battleship2](https://github.com/aackad21/battleship2)
 - **Fleet Command merge:** [`99ca797`](https://github.com/aackad21/battleship2/commit/99ca797945227dd5ff86dbc37d127e68610b0fe1)
-- **Latest release commit:** [`3aa72b5`](https://github.com/aackad21/battleship2/commit/3aa72b56874b1a8fd6341d66c71a43e70c8b603c) (drag-and-drop deployment)
+- **Latest release commit:** [`46f7d8d`](https://github.com/aackad21/battleship2/commit/46f7d8d) (transparent heads-up cards for abilities and power-ups)
+- **Debug report:** [`TESTING.md`](https://github.com/aackad21/battleship2/blob/master/TESTING.md) holds the defect register, the standard entry format, and the validation state of every fix.
 
 ## Run locally
 
@@ -42,9 +43,27 @@ tools/generate_ships.py       ship SVG generator
 
 Release documentation:
 
-- [README](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/README.md)
-- [Testing guide](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/TESTING.md)
-- [Black-box acceptance plan](https://github.com/aackad21/battleship2/blob/3aa72b56874b1a8fd6341d66c71a43e70c8b603c/docs/acceptance-test-plan.md)
+- [README](https://github.com/aackad21/battleship2/blob/master/README.md)
+- [Debug and testing report](https://github.com/aackad21/battleship2/blob/master/TESTING.md)
+- [Black-box acceptance plan](https://github.com/aackad21/battleship2/blob/master/docs/acceptance-test-plan.md)
+
+## Validated fixes
+
+Every defect raised against this build, and how its fix is protected today. "Browser-validated" means the fixed behavior was retested through the UI on the listed commit; "statically guarded" means only a Node/source assertion covers it. Full entries — reproduction, expected, actual, root cause, fix, regression, validation — are in the [debug report](https://github.com/aackad21/battleship2/blob/master/TESTING.md).
+
+| ID | Priority | Defect | Fix | Validation |
+|---|---|---|---|---|
+| P-01 | P3 | Clipped Radar/Sonar scans reported the nominal sector size | [#2](https://github.com/aackad21/battleship2/pull/2) | Browser-validated on `0c10f4f`; label asserted in `tests/powers.mjs` |
+| D-01 | P2 | First board click after a drag drop was swallowed | [#3](https://github.com/aackad21/battleship2/pull/3) | Browser-validated on `3aa72b5` at 1280×800 and 390×844; guard asserted in `tests/simulate.mjs` |
+| H-01 | P1 | Hit/miss markers painted below ship sprites | Classic baseline | Browser-validated; layer order statically guarded |
+| H-02 | P2 | Missing favicon produced a `/favicon.ico` 404 | Classic baseline | Browser-validated; every run re-asserts zero asset 404s |
+| H-03 | — | Rapid clicking suspected to grant two turns | No change needed | Not a defect: the phase/busy guard rejects a click burst |
+| F-01 | P1 | Delayed result overlay could appear after Restart | `99ca797` | Browser-validated on `99ca797` |
+| F-02 | P1 | Ship selection was not keyboard-accessible | `99ca797` | Browser-validated on `99ca797` via keyboard-only deployment |
+| F-03 | P1 | 320 px layout overflowed horizontally | `99ca797` | Browser-validated on `99ca797` (`scrollWidth === clientWidth` at 320/390/768/1024 px) |
+| F-04 | P2 | Enemy cells were focusable during setup | `99ca797` | Statically guarded only; focus order not re-enumerated since |
+
+No defect in the register is currently open.
 
 ## Automated checks
 
@@ -77,7 +96,7 @@ At minimum, test:
 - rapid input and action double-activation;
 - Restart during AI and result delays;
 - repeated play and reload boundaries;
-- every ability and power-up;
+- every ability and power-up, including its heads-up card;
 - Daily determinism, stats, history, achievements, cosmetics, and replay;
 - keyboard-only flows;
 - 1280, 1024, 768, 390, and 320 CSS-pixel layouts; and
@@ -125,6 +144,12 @@ After a fix, rerun the smallest reproduction, new regression, related suite, Cla
 Deployment drag is pointer-driven (`pointerdown`/`pointermove`/`pointerup`), not mouse-driven, so a browser test must genuinely hold the button across several moves; a synthesized click never exercises it. Assert on `.drag-ghost` (plus `.vertical` / `.invalid`), `body.dragging-ship`, `.ship-sprite.lifted`, and `.preview-valid` / `.preview-invalid` counts. Never infer that a drag worked from the final ship position alone: the previous hover-preview build also placed ships correctly.
 
 A drop leaves a short one-shot guard on the cell it landed on so the compatibility `click` that may follow `pointerup` cannot place a second ship. The guard is scoped to that cell and consumed on first use, so it can never swallow a genuine click elsewhere.
+
+## Testing the heads-up cards
+
+Ability and power-up results raise a transient card in `#hud-feed` in addition to the combat-log entry. Assert on `.hud-card` (plus `.reward` for an earned power-up) and its `.hud-title` / `.hud-detail` text, and check that the card text agrees with the log and with the fleet oracle.
+
+The feed is `position: fixed` and `pointer-events: none`, so a card must never intercept a grid click; the cards expire on their own, cap at three at a time, and are cleared by Restart and Play again. The result dialog and the replay dialog both draw above the feed. Replay is disabled during a battle and the feed is cleared on returning to setup, so a card and the replay dialog cannot legitimately overlap through the UI — that layering can only be checked with an injected card.
 
 ## QA console surface
 

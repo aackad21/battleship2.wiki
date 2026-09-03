@@ -16,6 +16,12 @@ Each ship begins a Power match with one ability charge. An unused ability become
 
 Targeted actions use two steps: select the action, then select a cell in enemy waters. Select the same action again—or press <kbd>Esc</kbd>—to cancel.
 
+## Reading results
+
+Every ability, power-up, and earned reward reports twice: as a Combat Log line, and as a translucent heads-up card over the board so a scan result is not buried in the log. Earned power-ups use a gold card that names the reward and why it was granted.
+
+The cards fade on their own after a few seconds, at most three show at once, and they never block a click on the grid beneath them. Restart and Play again clear them.
+
 ## Ship abilities
 
 | Ship | Ability | Exact effect |

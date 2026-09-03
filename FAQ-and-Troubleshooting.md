@@ -67,6 +67,10 @@ A carried hull is placed only where the whole ship fits legally. While dragging,
 
 When repositioning a placed ship, the section you grabbed stays under the pointer, so the hull may extend further back than expected: grab the Carrier by its third section, release on C2, and it occupies A2 to E2. Rotate first with `R` if the ship needs the other orientation; rotation works mid-drag.
 
+## The card with my scan result disappeared
+
+Ability and power-up results appear on a translucent heads-up card over the board and also as a permanent Combat Log line, so scroll the log to re-read anything the card already faded out. Cards expire after a few seconds by design, show at most three at a time, and are cleared when you Restart or start a new match.
+
 ## Why can’t I fire?
 
 Enemy cells are unavailable during setup, the computer’s turn, action resolution, and after the match ends. A normal shot also cannot target an already-resolved cell. Rapid clicks are guarded so they cannot create duplicate shots or bypass the turn quota.
